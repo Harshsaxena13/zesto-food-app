@@ -267,6 +267,7 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
+  text-decoration: none;
   position: relative;
   white-space: nowrap;
   transition:
@@ -295,6 +296,17 @@
 
 .nav-item--offers:hover svg {
   color: var(--brand-badge);
+}
+
+/* Current page (NavLink adds .active) */
+.nav-item.active {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.nav-item--offers.active {
+  color: var(--brand-badge);
+  background: rgba(255, 170, 0, 0.08);
 }
 
 /* Badge */
@@ -349,6 +361,12 @@
   border-color: var(--brand);
   transform: scale(1.04);
   box-shadow: 0 4px 16px rgba(255, 82, 0, 0.35);
+}
+
+.nav-item--cart.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
 }
 
 .cart-icon-wrap {

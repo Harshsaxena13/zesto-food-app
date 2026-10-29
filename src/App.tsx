@@ -1,15 +1,7 @@
-import ContentBody from "./features/home/ContentBody";
-import FooterBody from "./components/FooterBody";
-
-import HeaderBody from "./components/HeaderBody";
+import { RouterProvider } from "react-router/dom";
+import { router } from "./app/router";
 
 function App() {
-  return (
-    <div>
-      <HeaderBody />
-      <ContentBody />
-      <FooterBody />
-    </div>
-  );
+  return <RouterProvider router={router} />;
 }
 export default App;

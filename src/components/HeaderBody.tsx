@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router";
+import { useCartCount } from "../features/cart/cartStore";
 import "./HeaderBody.css";
 import BriefcaseIcon from "./icons/BriefcaseIcon";
 import CartIcon from "./icons/CartIcon";
@@ -10,17 +12,17 @@ import SearchIcon from "./icons/SearchIcon";
 import UserIcon from "./icons/UserIcon";
 
 const Logo = () => (
-  <div className="header-logo">
+  <Link to="/" className="header-logo" aria-label="Zesto home">
     <div className="logo-icon">
       <LogoIcon size={26} halo />
     </div>
     <span className="logo-text">zesto</span>
-  </div>
+  </Link>
 );
 
 export default function HeaderBody() {
   const [scrolled, setScrolled] = useState(false);
-  const [cartCount, setCartCount] = useState(3);
+  const cartCount = useCartCount();
   const [locationOpen, setLocationOpen] = useState(false);
 
   useEffect(() => {
@@ -67,37 +69,39 @@ export default function HeaderBody() {
 
         {/* Right: Nav links */}
         <nav className="header-nav" aria-label="Main navigation">
-          <button className="nav-item">
+          <NavLink to="/partner" className="nav-item">
             <BriefcaseIcon />
             <span>Corporate</span>
-          </button>
+          </NavLink>
 
-          <button className="nav-item nav-item--offers">
+          <NavLink to="/offers" className="nav-item nav-item--offers">
             <OffersIcon />
             <span>Offers</span>
             <span className="badge badge--new">NEW</span>
-          </button>
+          </NavLink>
 
-          <button className="nav-item">
+          <NavLink to="/help" className="nav-item">
             <HelpIcon />
             <span>Help</span>
-          </button>
+          </NavLink>
 
-          <button className="nav-item">
+          <NavLink to="/login" className="nav-item">
             <UserIcon />
             <span>Sign In</span>
-          </button>
+          </NavLink>
 
-          <button
-            className="nav-item nav-item--cart"
-            onClick={() => setCartCount((c) => Math.max(0, c - 1))}
-          >
+          <NavLink to="/cart" className="nav-item nav-item--cart">
             <div className="cart-icon-wrap">
               <CartIcon />
-              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+              {/* Keyed by count so the bounce replays whenever it changes */}
+              {cartCount > 0 && (
+                <span key={cartCount} className="cart-badge">
+                  {cartCount}
+                </span>
+              )}
             </div>
             <span>Cart</span>
-          </button>
+          </NavLink>
         </nav>
       </div>
 

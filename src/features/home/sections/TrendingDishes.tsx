@@ -1,16 +1,16 @@
-import { useState } from "react";
 import Card from "../../../components/ui/Card";
 import PriceTag from "../../../components/ui/PriceTag";
 import SectionHeader from "../../../components/ui/SectionHeader";
 import { cx } from "../../../lib/cx";
 import { useInView } from "../../../lib/hooks/useInView";
+import { addToCart, removeFromCart, useInCart } from "../../cart/cartStore";
 import { trendingDishes, type Dish } from "../data";
 import layout from "./SectionLayout.module.css";
 import styles from "./TrendingDishes.module.css";
 
 function DishCard({ dish, index }: { dish: Dish; index: number }) {
   const [ref, inView] = useInView<HTMLDivElement>();
-  const [added, setAdded] = useState(false);
+  const added = useInCart(dish.id);
 
   return (
     <Card
@@ -32,7 +32,11 @@ function DishCard({ dish, index }: { dish: Dish; index: number }) {
       <button
         type="button"
         className={cx(styles.add, added && styles.addDone)}
-        onClick={() => setAdded((a) => !a)}
+        onClick={() =>
+          added
+            ? removeFromCart(dish.id)
+            : addToCart({ id: dish.id, name: dish.name, restaurant: dish.rest, price: dish.price })
+        }
       >
         {added ? "✓" : "+"}
       </button>

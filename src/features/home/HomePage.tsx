@@ -6,11 +6,11 @@ import TrendingDishes from "./sections/TrendingDishes";
 import RestaurantGrid from "./sections/RestaurantGrid";
 import WhyZesto from "./sections/WhyZesto";
 import PartnerCta from "./sections/PartnerCta";
-import styles from "./ContentBody.module.css";
+import styles from "./HomePage.module.css";
 
-export default function ContentBody() {
+export default function HomePage() {
   return (
-    <main className={styles.content}>
+    <div className={styles.content}>
       <Hero />
       <StatsBar />
       <Offers />
@@ -19,6 +19,6 @@ export default function ContentBody() {
       <RestaurantGrid />
       <WhyZesto />
       <PartnerCta />
-    </main>
+    </div>
   );
 }

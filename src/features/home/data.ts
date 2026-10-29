@@ -18,6 +18,7 @@ export interface Restaurant {
 }
 
 export interface Dish {
+  id: string;
   name: string;
   rest: string;
   price: string;
@@ -121,6 +122,7 @@ export const restaurants: Restaurant[] = [
 
 export const trendingDishes: Dish[] = [
   {
+    id: "butter-chicken",
     name: "Butter Chicken",
     rest: "The Spice Route",
     price: "₹320",
@@ -129,6 +131,7 @@ export const trendingDishes: Dish[] = [
       "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80",
   },
   {
+    id: "truffle-pizza",
     name: "Truffle Pizza",
     rest: "Flame & Crust",
     price: "₹480",
@@ -137,6 +140,7 @@ export const trendingDishes: Dish[] = [
       "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80",
   },
   {
+    id: "poke-bowl",
     name: "Poke Bowl",
     rest: "Bowl Theory",
     price: "₹380",
@@ -145,6 +149,7 @@ export const trendingDishes: Dish[] = [
       "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80",
   },
   {
+    id: "smash-burger",
     name: "Smash Burger",
     rest: "Burger Lab",
     price: "₹350",
@@ -153,6 +158,7 @@ export const trendingDishes: Dish[] = [
       "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80",
   },
   {
+    id: "dragon-roll",
     name: "Dragon Roll",
     rest: "Sakura Garden",
     price: "₹520",

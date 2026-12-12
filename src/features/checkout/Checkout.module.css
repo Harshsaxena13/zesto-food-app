@@ -1,0 +1,225 @@
+/* Checkout: steps on the left, summary on the right */
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 40px 96px;
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ── Radio cards ── */
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(26, 18, 6, 0.12);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast);
+}
+.option:hover {
+  border-color: rgba(255, 82, 0, 0.45);
+}
+.optionOn {
+  border-color: var(--brand);
+  background: #fff7f2;
+}
+.optionDisabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.option:has(:focus-visible) {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--brand);
+}
+
+.optionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.optionTitle {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.optionText {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.optionMeta {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a7a52;
+}
+.optionWarn {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c5221f;
+}
+
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.select select {
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid #9c8f84;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* ── Summary ── */
+.summary {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+}
+
+.restaurant {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.restaurant:hover {
+  color: var(--brand);
+}
+
+.items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+.itemName {
+  flex: 1;
+  min-width: 0;
+}
+.itemQty {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.unavailable {
+  font-size: 13px;
+  color: #c5221f;
+}
+
+.blocker {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #fdecea;
+  color: #8a1c12;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.place {
+  justify-content: center;
+  width: 100%;
+}
+
+.fine {
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 16px 72px;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+}

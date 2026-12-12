@@ -50,6 +50,27 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
+/* Skeleton's default shimmer is dark-on-light; flip it for this dark bar. */
+.bar .valueSkeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.16) 37%,
+    rgba(255, 255, 255, 0.08) 63%
+  );
+  background-size: 400% 100%;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .divider {
   color: rgba(255, 255, 255, 0.15);
   font-size: 20px;

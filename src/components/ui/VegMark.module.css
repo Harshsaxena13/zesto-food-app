@@ -1,0 +1,14 @@
+.mark {
+  --mark: #2daa6e;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--mark);
+  border-radius: 2px;
+  background: radial-gradient(circle, var(--mark) 0 2.5px, transparent 3px);
+}
+
+.nonVeg {
+  --mark: #c0392b;
+}

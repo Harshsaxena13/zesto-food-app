@@ -7,11 +7,11 @@
   padding: 72px 0 80px;
 }
 
-/* Animated blobs */
+/* Animated blobs. The radial gradients already fade to transparent, so there's no blur filter: blurring
+   500px layers on every animation frame is costly on phone GPUs and delays the first paint. */
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
   opacity: 0;
   transition: opacity 1s;
   pointer-events: none;

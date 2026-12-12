@@ -1,0 +1,72 @@
+{
+  "$schema": "../../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Zesto",
+  "version": "0.1.0",
+  "identifier": "com.zesto.desktop",
+  "build": {
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist-desktop",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Zesto",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' https://checkout.razorpay.com",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: https://images.unsplash.com https://tile.openstreetmap.org https://*.razorpay.com",
+        "font-src": "'self' data:",
+        "connect-src": "'self' ipc: http://ipc.localhost https://*.razorpay.com",
+        "frame-src": "https://api.razorpay.com https://checkout.razorpay.com",
+        "object-src": "'none'",
+        "base-uri": "'self'",
+        "form-action": "'self'"
+      },
+      "devCsp": null,
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "capabilities": ["desktop"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "msi", "appimage"],
+    "createUpdaterArtifacts": true,
+    "publisher": "Zesto",
+    "copyright": "© 2026 Zesto",
+    "category": "Lifestyle",
+    "shortDescription": "Food from the best restaurants near you, delivered fast.",
+    "longDescription": "Order from the best restaurants near you and follow your order live, with a notification each time it moves along.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": true
+    },
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com"
+    },
+    "linux": {
+      "appimage": { "bundleMediaFramework": false }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIzNDVGOEM3NEEyNTEwQkIKUldTN0VDVkt4L2hGSS9pQWpUUjJBNmVQZmlwa2RXTXBmVUNmQTV4OXJGZHFLbFM0dzg3RHlWWXQK",
+      "endpoints": ["https://github.com/Harshsaxena13/zesto-food-app/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

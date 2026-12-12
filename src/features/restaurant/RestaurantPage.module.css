@@ -1,0 +1,68 @@
+/* Restaurant page layout */
+
+.page {
+  max-width: 1120px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 24px 40px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.sectionTitle {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+}
+
+.sectionCount {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.skeletonFacts {
+  display: flex;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Banner and toolbar run edge to edge; the menu keeps a gutter. */
+  .page {
+    padding: 0 0 72px;
+    gap: 20px;
+  }
+  .menu {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Room for the cart bar, so it never covers the last dish. */
+  .page:has([data-mobile-cart-bar]) {
+    padding-bottom: 120px;
+  }
+}

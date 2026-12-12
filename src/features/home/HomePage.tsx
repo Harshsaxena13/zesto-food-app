@@ -12,13 +12,12 @@ export default function HomePage() {
   return (
     <div className={styles.content}>
       <Hero />
-      <StatsBar />
-      <Offers />
-      <Categories />
-      <TrendingDishes />
-      <RestaurantGrid />
-      <WhyZesto />
-      <PartnerCta />
+      {/* Below the fold: skipped by layout and paint until scrolled near (see .deferred). */}
+      {[StatsBar, Offers, Categories, TrendingDishes, RestaurantGrid, WhyZesto, PartnerCta].map((Section) => (
+        <div key={Section.name} className={styles.deferred}>
+          <Section />
+        </div>
+      ))}
     </div>
   );
 }

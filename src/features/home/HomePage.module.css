@@ -1,5 +1,12 @@
 /* Home page wrapper */
 
+/* Off-screen sections cost no layout or paint until they're scrolled near; they stay in the
+   accessibility tree and find-in-page. "auto" remembers each one's real height once seen. */
+.deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 .content {
   font-family: var(--font-body);
   background: var(--bg);

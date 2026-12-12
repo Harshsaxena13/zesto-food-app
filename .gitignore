@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Desktop (Tauri) build of the web app
+dist-desktop
+
+.env
+.env.*
+!.env.example
+node_modules/
+dist/

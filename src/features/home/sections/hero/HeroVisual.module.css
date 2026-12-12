@@ -1,19 +1,24 @@
 /* Hero visual — featured dish card and floating badges */
 
+/* Slides into place without fading: the dish photo is the page's largest paint, and browsers don't
+   count an invisible (opacity 0) image as painted, so a fade would hold back the page's LCP. */
 .visual {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
   transform: translateX(30px) scale(0.96);
-  transition:
-    opacity 0.7s 0.2s var(--ease-out),
-    transform 0.7s 0.2s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
 }
 .visible {
-  opacity: 1;
   transform: translateX(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual {
+    transform: none;
+    transition: none;
+  }
 }
 
 .card {

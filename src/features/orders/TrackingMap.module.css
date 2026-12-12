@@ -1,0 +1,48 @@
+.frame {
+  position: relative;
+  isolation: isolate; /* keep Leaflet's z-indexes under the sticky header */
+  height: 300px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 14px rgba(26, 18, 6, 0.3);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Glide between position updates (about one a second)... */
+.rider {
+  background: var(--brand);
+  transition: transform 1s linear;
+}
+/* ...but not while the map zooms, when Leaflet repositions everything at once. */
+:global(.leaflet-zoom-anim) .rider {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rider {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .frame {
+    height: 240px;
+    border-radius: var(--radius-md);
+  }
+}

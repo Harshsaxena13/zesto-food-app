@@ -1,4 +1,7 @@
+import { NewsletterRequestSchema } from "@zesto/shared";
 import { Fragment, useState, type SubmitEventHandler } from "react";
+import { errorMessage } from "../api/client";
+import { subscribeToNewsletter } from "../features/account/api";
 import "./FooterBody.css";
 import AppStoreIcon from "./icons/AppStoreIcon";
 import ArrowRightIcon from "./icons/ArrowRightIcon";
@@ -74,12 +77,23 @@ const cities = [
 export default function FooterBody() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string>();
 
-  const handleSubscribe: SubmitEventHandler<HTMLFormElement> = (e) => {
+  const handleSubscribe: SubmitEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
-    if (email.trim()) {
+    const parsed = NewsletterRequestSchema.shape.email.safeParse(email);
+    if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Enter a valid email address");
+    setError(undefined);
+    setSending(true);
+    try {
+      await subscribeToNewsletter(parsed.data);
       setSubscribed(true);
       setEmail("");
+    } catch (err) {
+      setError(errorMessage(err, "We couldn't sign you up just now. Please try again."));
+    } finally {
+      setSending(false);
     }
   };
 
@@ -117,21 +131,29 @@ export default function FooterBody() {
                   <span>🎉 You're on the list!</span>
                 </div>
               ) : (
-                <form className="newsletter-form" onSubmit={handleSubscribe}>
+                <form className="newsletter-form" onSubmit={handleSubscribe} noValidate>
                   <div className="newsletter-input-wrap">
                     <MailIcon />
                     <input
                       type="email"
                       placeholder="your@email.com"
+                      autoComplete="email"
+                      aria-label="Email address for deals"
+                      aria-invalid={error ? true : undefined}
+                      aria-describedby={error ? "newsletter-error" : undefined}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="newsletter-input"
-                      required
                     />
                   </div>
-                  <button type="submit" className="newsletter-btn">
-                    Subscribe <ArrowRightIcon />
+                  <button type="submit" className="newsletter-btn" disabled={sending}>
+                    {sending ? "Signing up…" : "Subscribe"} <ArrowRightIcon />
                   </button>
+                  {error && (
+                    <p id="newsletter-error" className="newsletter-error" role="alert">
+                      {error}
+                    </p>
+                  )}
                 </form>
               )}
             </div>

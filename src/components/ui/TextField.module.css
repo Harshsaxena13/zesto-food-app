@@ -1,0 +1,57 @@
+/* TextField — label, input, inline error or hint */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.input {
+  height: 48px;
+  padding: 0 16px;
+  /* Warm grey with 3:1 contrast on white, so the field's edge is visible to everyone. */
+  border: 1.5px solid #9c8f84;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+.input::placeholder {
+  color: var(--text-muted);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--shadow-glow);
+}
+
+.invalid,
+.invalid:focus {
+  border-color: #c5221f;
+}
+.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(197, 34, 31, 0.16);
+}
+
+.error,
+.hint {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.error {
+  color: #c5221f;
+  font-weight: 500;
+}
+.hint {
+  color: var(--text-secondary);
+}

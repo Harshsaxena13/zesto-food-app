@@ -1,0 +1,68 @@
+/* Login and signup pages */
+
+.page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 64px 20px 96px;
+}
+
+.card {
+  width: min(100%, 420px);
+  padding: 36px 32px 32px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.submit {
+  justify-content: center;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.switch {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.switch a {
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+.switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 40px 16px 72px;
+  }
+  .card {
+    padding: 28px 20px 24px;
+  }
+}

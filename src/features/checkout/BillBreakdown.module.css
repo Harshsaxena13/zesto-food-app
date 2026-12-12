@@ -1,0 +1,40 @@
+.bill {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(26, 18, 6, 0.15);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.row dd {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.saving,
+.saving dd {
+  color: #1f7a4c;
+  font-weight: 600;
+}
+
+.total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(26, 18, 6, 0.12);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-primary);
+}

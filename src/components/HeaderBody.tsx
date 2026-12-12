@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router";
+import { useAuth } from "../features/auth/authContext";
 import { useCartCount } from "../features/cart/cartStore";
+import { firstName } from "../lib/format";
 import "./HeaderBody.css";
+import HeaderSearch from "./header/HeaderSearch";
 import BriefcaseIcon from "./icons/BriefcaseIcon";
 import CartIcon from "./icons/CartIcon";
 import ChevronDownIcon from "./icons/ChevronDownIcon";
 import HelpIcon from "./icons/HelpIcon";
 import LogoIcon from "./icons/LogoIcon";
 import OffersIcon from "./icons/OffersIcon";
-import SearchIcon from "./icons/SearchIcon";
 import UserIcon from "./icons/UserIcon";
 
 const Logo = () => (
@@ -23,6 +25,7 @@ const Logo = () => (
 export default function HeaderBody() {
   const [scrolled, setScrolled] = useState(false);
   const cartCount = useCartCount();
+  const { user } = useAuth();
   const [locationOpen, setLocationOpen] = useState(false);
 
   useEffect(() => {
@@ -55,39 +58,29 @@ export default function HeaderBody() {
         </div>
 
         {/* Center: Search */}
-        <div className="header-search-wrap">
-          <div className="header-search">
-            <SearchIcon />
-            <input
-              className="search-input"
-              type="text"
-              placeholder="Search for food, restaurants…"
-            />
-            <kbd className="search-shortcut">⌘K</kbd>
-          </div>
-        </div>
+        <HeaderSearch />
 
         {/* Right: Nav links */}
         <nav className="header-nav" aria-label="Main navigation">
           <NavLink to="/partner" className="nav-item">
             <BriefcaseIcon />
-            <span>Corporate</span>
+            <span className="nav-label">Corporate</span>
           </NavLink>
 
           <NavLink to="/offers" className="nav-item nav-item--offers">
             <OffersIcon />
-            <span>Offers</span>
+            <span className="nav-label">Offers</span>
             <span className="badge badge--new">NEW</span>
           </NavLink>
 
           <NavLink to="/help" className="nav-item">
             <HelpIcon />
-            <span>Help</span>
+            <span className="nav-label">Help</span>
           </NavLink>
 
-          <NavLink to="/login" className="nav-item">
+          <NavLink to={user ? "/profile" : "/login"} className="nav-item">
             <UserIcon />
-            <span>Sign In</span>
+            <span className="nav-label nav-item__user">{user ? firstName(user.name) : "Sign In"}</span>
           </NavLink>
 
           <NavLink to="/cart" className="nav-item nav-item--cart">
@@ -100,7 +93,7 @@ export default function HeaderBody() {
                 </span>
               )}
             </div>
-            <span>Cart</span>
+            <span className="nav-label">Cart</span>
           </NavLink>
         </nav>
       </div>

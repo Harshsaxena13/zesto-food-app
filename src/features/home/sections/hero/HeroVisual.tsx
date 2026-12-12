@@ -1,6 +1,7 @@
 import StarIcon from "../../../../components/icons/StarIcon";
 import PriceTag from "../../../../components/ui/PriceTag";
 import { cx } from "../../../../lib/cx";
+import { HERO_IMAGE } from "./heroImage";
 import styles from "./HeroVisual.module.css";
 
 /** Featured dish card with floating badges; slides in when `visible`. */
@@ -9,7 +10,11 @@ export default function HeroVisual({ visible }: { visible: boolean }) {
     <div className={cx(styles.visual, visible && styles.visible)}>
       <div className={styles.card}>
         <img
-          src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80"
+          src={HERO_IMAGE.src}
+          srcSet={HERO_IMAGE.srcSet}
+          sizes={HERO_IMAGE.sizes}
+          fetchPriority="high"
+          decoding="async"
           alt="Featured dish"
           className={styles.cardImg}
         />

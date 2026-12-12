@@ -1,0 +1,85 @@
+/* Map with a fixed centre pin */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frame {
+  position: relative;
+  /* Leaflet layers use z-index 400–1000: keep them inside the map, under the sticky header. */
+  isolation: isolate;
+  height: 260px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(26, 18, 6, 0.12);
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+}
+.map:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+/* The pin's point sits exactly on the map centre. */
+.pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1000;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(26, 18, 6, 0.35);
+  /* Rotated, the square's corner reaches 15√2 ≈ 21px below its centre: lift it so that corner is the anchor. */
+  transform: translate(-50%, -100%) translateY(-6px) rotate(-45deg);
+  transform-origin: center;
+  pointer-events: none;
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.locate {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1000;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.locate:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.note,
+.warning {
+  font-size: 13px;
+}
+.note {
+  color: var(--text-secondary);
+}
+.warning {
+  color: #c5221f;
+  font-weight: 600;
+}

@@ -1,0 +1,98 @@
+/* Zesto AI floating button */
+
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--brand-light));
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(255, 82, 0, 0.38), 0 2px 6px rgba(26, 18, 6, 0.18);
+  cursor: pointer;
+  /* Lifted above the phone cart bar or the install card with `translate`, not by changing
+     `bottom`: moving it doesn't count as a layout shift, and animates on the compositor. */
+  translate: 0 calc(-1 * var(--fab-lift, 0px));
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    translate var(--duration-base) var(--ease-out);
+}
+.fab:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(255, 82, 0, 0.45), 0 2px 6px rgba(26, 18, 6, 0.18);
+}
+.fab:active {
+  transform: scale(0.96);
+}
+.fab:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* A reply arrived while the panel was closed. */
+.dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+
+/* While the panel's code loads (first open only). */
+.loading {
+  position: fixed;
+  right: 24px;
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 72px);
+  z-index: 110;
+  width: 400px;
+  height: min(640px, calc(100dvh - 120px));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  /* Above the cart bar on restaurant pages (its 12px margin + about 64px of bar + a gap). */
+  :global(body:has([data-mobile-cart-bar])) .fab {
+    --fab-lift: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fab {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  :global(body:has([data-mobile-cart-bar])) .fab {
+    --fab-lift: 72px;
+  }
+  /* Above the "Install Zesto" card on the home page. */
+  :global(body:has([data-install-card])) .fab {
+    --fab-lift: 136px;
+  }
+  /* The panel covers the screen: its own header has the close button. */
+  .open {
+    visibility: hidden;
+  }
+  .loading {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition: none;
+  }
+}

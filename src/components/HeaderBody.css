@@ -8,9 +8,9 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  /* Nearly opaque, without a backdrop blur: blurring what scrolls under a sticky bar costs GPU
+     time on every frame on phones, and at this opacity the blur barely showed. */
   background: var(--bg-header);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--border);
   transition:
     box-shadow var(--duration-base) var(--ease-out),
@@ -175,6 +175,8 @@
 /* ---------- Search ---------- */
 .header-search-wrap {
   flex: 1;
+  /* Let the search shrink instead of pushing the nav off narrow screens. */
+  min-width: 0;
   max-width: 420px;
   margin: 0 auto;
 }
@@ -309,6 +311,13 @@
   background: rgba(255, 170, 0, 0.08);
 }
 
+/* Signed-in user's first name: long ones are cut short */
+.nav-item__user {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Badge */
 .badge {
   font-family: var(--font-display);
@@ -427,14 +436,25 @@
   .search-shortcut {
     display: none;
   }
-  .nav-item span {
-    display: none;
+  /* Icons only: the labels are hidden visually but still name the links for screen readers. */
+  .nav-label,
+  .nav-item--offers .badge--new {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .nav-item {
     padding: 8px;
   }
-  .nav-item--cart span {
-    display: flex;
+  .nav-item--cart .nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
   .nav-item--cart {
     padding: 7px 12px;
@@ -455,7 +475,28 @@
   .logo-text {
     display: none;
   }
-  .nav-item--cart span {
-    display: none;
+  /* Phones: the cart's label goes too (its count badge stays). */
+  .nav-item--cart .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Small phones: tighter icons leave the search box usable. */
+  .header-inner {
+    gap: 8px;
+  }
+  .header-nav {
+    gap: 0;
+  }
+  .nav-item {
+    padding: 8px 6px;
+  }
+  .nav-item--cart {
+    padding: 7px 10px;
   }
 }

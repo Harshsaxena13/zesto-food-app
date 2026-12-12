@@ -1,0 +1,6 @@
+.page {
+  max-width: 640px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 72px 20px 96px;
+}

@@ -1,0 +1,157 @@
+/* Install card, update bar, offline banner and page */
+
+/* ── Install card: fixed, so it never moves the page ── */
+.install {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 95;
+  width: min(380px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid rgba(26, 18, 6, 0.1);
+  box-shadow: var(--shadow-lg);
+  animation: rise var(--duration-base) var(--ease-out);
+}
+.icon {
+  flex: none;
+  border-radius: 10px;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.body {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.later {
+  padding: 6px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.later:hover {
+  color: var(--text-primary);
+}
+
+/* ── New version available ── */
+.update {
+  position: fixed;
+  top: calc(var(--header-height) + 12px);
+  left: 50%;
+  z-index: 96;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 14px;
+  box-shadow: var(--shadow-lg);
+}
+.update .later {
+  color: rgba(255, 255, 255, 0.75);
+}
+/* The buttons stay together: on a phone they wrap as a pair, under the message. */
+.updateActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* ── Offline ── */
+.banner {
+  padding: 10px 16px;
+  background: #fff4e0;
+  border-bottom: 1px solid #f2d7a6;
+  color: #6b4400;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.offline {
+  max-width: 560px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 72px 20px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.offlineIcon {
+  font-size: 48px;
+}
+.offlineTitle {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+}
+.offlineText {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.offlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.offlineLink {
+  font-weight: 700;
+  color: #b83a00;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .install {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+  }
+}

@@ -5,6 +5,9 @@ import { useInView } from "../../../lib/hooks/useInView";
 import HeroVisual from "./hero/HeroVisual";
 import styles from "./Hero.module.css";
 
+// One entry per person: each skin tone is a modifier that belongs with the emoji before it.
+const AVATARS = ["🧑🏽", "🧕🏻", "👨🏾", "🧑🏼", "👩🏿"];
+
 export default function Hero() {
   const [ref, inView] = useInView<HTMLElement>(0.05);
 
@@ -40,7 +43,7 @@ export default function Hero() {
           </div>
           <div className={styles.trust}>
             <div className={styles.avatars}>
-              {"🧑🏽🧕🏻👨🏾🧑🏼👩🏿".match(/\p{Emoji_Presentation}/gu)?.map((e, i) => (
+              {AVATARS.map((e, i) => (
                 <span key={i} className={styles.avatar} style={{ "--i": i }}>
                   {e}
                 </span>

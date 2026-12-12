@@ -1,9 +1,35 @@
 import ArrowRightIcon from "../../../components/icons/ArrowRightIcon";
+import LeafIcon from "../../../components/icons/LeafIcon";
+import ShieldIcon from "../../../components/icons/ShieldIcon";
+import SmileIcon from "../../../components/icons/SmileIcon";
+import ZapIcon from "../../../components/icons/ZapIcon";
 import Button from "../../../components/ui/Button";
 import Card from "../../../components/ui/Card";
 import { Eyebrow } from "../../../components/ui/SectionHeader";
-import { whyUs } from "../data";
 import styles from "./WhyZesto.module.css";
+
+const whyUs = [
+  {
+    icon: ZapIcon,
+    title: "Lightning Fast",
+    desc: "Average delivery in under 30 minutes with real-time GPS tracking.",
+  },
+  {
+    icon: ShieldIcon,
+    title: "Safe & Hygienic",
+    desc: "Every partner kitchen passes our 50-point hygiene certification.",
+  },
+  {
+    icon: SmileIcon,
+    title: "5M+ Happy Eaters",
+    desc: "Rated 4.8★ across app stores with glowing reviews every day.",
+  },
+  {
+    icon: LeafIcon,
+    title: "Eco Packaging",
+    desc: "100% biodegradable packaging across 80% of our restaurant network.",
+  },
+];
 
 export default function WhyZesto() {
   return (

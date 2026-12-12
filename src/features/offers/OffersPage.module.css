@@ -1,0 +1,129 @@
+.page {
+  max-width: 1120px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.lead {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.filter {
+  padding: 8px 14px;
+  border: 1.5px solid rgba(26, 18, 6, 0.14);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.filterOn {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: #fff;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1.5px dashed rgba(255, 82, 0, 0.35);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fff7f2 0%, var(--surface) 70%);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: #b83a00;
+}
+.terms {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.where {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.where a {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.closed {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--text-primary);
+}
+.codeText {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+.copy {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b83a00;
+  cursor: pointer;
+}
+
+.auto {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f6b45;
+}
+
+.more {
+  align-self: center;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 24px 16px 72px;
+  }
+}

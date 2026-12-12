@@ -1,0 +1,197 @@
+/* Order tracking page */
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b83a00;
+}
+
+.live,
+.reconnecting {
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.live {
+  background: #edfaf2;
+  color: #1f6b45;
+}
+.reconnecting {
+  background: #fff4e0;
+  color: #8a5300;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.lead {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* ── ETA ── */
+.eta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: #fff;
+}
+.etaLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.etaValue {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffb27d;
+}
+.etaBy {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Layout ── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+.main,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+.cardTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+.cardTitle a:hover {
+  color: var(--brand);
+}
+
+.items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.text strong {
+  color: var(--text-primary);
+}
+
+.riderNote {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cancelled {
+  font-weight: 600;
+  color: #8a1c12;
+}
+
+.back {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b83a00;
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 24px 16px 72px;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  .eta {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .etaValue {
+    font-size: 26px;
+  }
+}

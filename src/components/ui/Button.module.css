@@ -7,6 +7,10 @@
   border-radius: 999px;
   cursor: pointer;
 }
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
 
 /* ── Primary (dark shares its shape and motion) ── */
 .primary,

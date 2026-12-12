@@ -43,6 +43,9 @@
 .footer {
   font-family: var(--font-body);
   color: var(--footer-text-primary);
+  /* Below the fold on most pages: no layout or paint until it's scrolled near. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 .footer-body {
@@ -212,6 +215,14 @@
 
 .newsletter-input::placeholder {
   color: var(--footer-text-muted);
+}
+
+/* Readable on the dark footer. */
+.newsletter-error {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffb4a8;
 }
 
 .newsletter-btn {
